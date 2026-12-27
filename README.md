@@ -35,6 +35,7 @@ npm run build
 php artisan serve
 ```
 
-## Pengujian & Keamanan
+## Pengujian, Deploy, & Keamanan
 - Jalankan `php artisan test` untuk memverifikasi halaman utama, `/sitemap.xml`, dan middleware keamanan.
+- Lihat [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md) untuk panduan lengkap deploy Laravel 13 ke Vercel menggunakan `Dockerfile.vercel` + FrankenPHP.
 - Lihat [SECURITY.md](SECURITY.md) untuk checklist hardening server produksi (PHP runtime, Nginx FastCGI, CSP, dan Supabase RLS).
