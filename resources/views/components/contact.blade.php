@@ -23,14 +23,14 @@
             </p>
         </div>
 
-        <div data-reveal-contact class="glass-contact-panel mt-10 rounded-2xl border border-line-control/70 p-7 sm:p-10 lg:mt-14">
-            <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_1px_1.2fr] md:gap-10">
+        <div data-reveal-contact class="glass-contact-panel mt-10 rounded-2xl border border-line-control/70 p-6 sm:p-10 lg:mt-14">
+            <div class="flex flex-col md:grid md:grid-cols-[1fr_1px_1.2fr] md:items-center md:gap-10">
                 <div data-contact-stagger>
                     <p class="text-sm font-medium text-mist">Harga mulai dari</p>
                     <p class="mt-2 text-[clamp(2.5rem,5vw,3.75rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-cyan tabular-nums">
                         {{ $startingPriceLabel }}
                     </p>
-                    <p class="mt-3 max-w-[36ch] text-sm leading-[1.6] text-mist">
+                    <p class="mt-3 max-w-[38ch] text-sm leading-[1.6] text-mist sm:text-base">
                         Menyesuaikan ruang lingkup fitur, tingkat kesulitan, dan tenggat waktu yang kamu butuhkan.
                     </p>
                     @if (trim((string) $responseHours) !== '')
@@ -40,19 +40,19 @@
                     @endif
                 </div>
 
-                <div class="hidden h-32 w-px bg-line md:block" aria-hidden="true"></div>
-                <div class="h-px w-full bg-line md:hidden" aria-hidden="true"></div>
+                <div class="hidden h-36 w-px bg-line md:block" aria-hidden="true"></div>
+                <div class="my-6 h-px w-full bg-line md:hidden" aria-hidden="true"></div>
 
                 <div data-contact-stagger>
-                    <p class="text-sm font-medium text-mist">Konsultasi &amp; pemesanan</p>
-                    <p class="mt-2 text-xl font-bold tracking-[-0.015em] text-star sm:text-2xl">
-                        DM Instagram {{ $instagramHandle }}
+                    <p class="text-sm font-medium text-mist">Konsultasi &amp; pemesanan via DM Instagram</p>
+                    <p class="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-star sm:text-[1.75rem]">
+                        {{ $instagramHandle }}
                     </p>
-                    <p class="mt-2 max-w-[44ch] text-sm leading-[1.6] text-mist">
+                    <p class="mt-2.5 max-w-[44ch] text-sm leading-[1.6] text-mist sm:text-base">
                         Saat ini seluruh konsultasi dan pemesanan dilayani langsung lewat DM Instagram resmi kami.
                     </p>
 
-                    <div class="mt-6 flex flex-wrap gap-3">
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                         <a
                             href="{{ $instagramDmUrl }}"
                             target="_blank"
@@ -60,7 +60,7 @@
                             data-magnetic
                             data-track-event="klik_pesan"
                             data-track-position="kontak"
-                            class="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-koding px-6 text-base font-semibold text-white transition-colors hover:bg-koding-hover active:scale-[0.98]"
+                            class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-koding px-6 text-base font-semibold text-white transition-colors hover:bg-koding-hover active:scale-[0.98] sm:w-auto"
                         >
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
@@ -77,7 +77,7 @@
                                 rel="noopener noreferrer"
                                 data-track-event="klik_pesan"
                                 data-track-position="kontak_wa"
-                                class="inline-flex h-12 items-center justify-center rounded-full border border-line-control px-6 text-base font-semibold text-star transition-colors hover:border-cyan hover:text-cyan"
+                                class="inline-flex h-12 w-full items-center justify-center rounded-full border border-line-control px-6 text-base font-semibold text-star transition-colors hover:border-cyan hover:text-cyan sm:w-auto"
                             >
                                 Chat WhatsApp
                             </a>
@@ -86,7 +86,7 @@
                                 href="{{ $instagramProfileUrl }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex h-12 items-center justify-center rounded-full border border-line-control px-6 text-base font-semibold text-star transition-colors hover:border-cyan hover:text-cyan active:scale-[0.98]"
+                                class="inline-flex h-12 w-full items-center justify-center rounded-full border border-line-control px-6 text-base font-semibold text-star transition-colors hover:border-cyan hover:text-cyan active:scale-[0.98] sm:w-auto"
                             >
                                 Buka profil {{ $instagramHandle }}
                             </a>

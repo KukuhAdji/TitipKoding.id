@@ -22,7 +22,7 @@
 
         @if ($featured)
             <div class="mt-10 grid grid-cols-1 gap-5 lg:mt-14 lg:grid-cols-12 lg:gap-6">
-                <article data-reveal-card="price" class="advantage-card flex flex-col justify-between rounded-2xl p-7 sm:p-9 lg:col-span-5">
+                <article data-reveal-card="price" class="advantage-card flex flex-col justify-between rounded-2xl p-6 sm:p-9 lg:col-span-5">
                     <div>
                         <p class="text-sm font-medium text-mist">Mulai dari</p>
                         <p

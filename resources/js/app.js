@@ -42,35 +42,6 @@ Alpine.data('serviceRow', () => ({
     get openAttr() {
         return this.open ? 'true' : 'false';
     },
-    get statusSymbol() {
-        return this.open ? '−' : '+';
-    },
-}));
-
-Alpine.data('starfieldToggle', () => ({
-    paused: false,
-    systemReduced: false,
-    init() {
-        const sync = () => {
-            if (window.TitipKodingStarfield) {
-                this.paused = window.TitipKodingStarfield.isPaused();
-                this.systemReduced = window.TitipKodingStarfield.isSystemReduced();
-            }
-        };
-        window.requestAnimationFrame(sync);
-    },
-    toggle() {
-        if (window.TitipKodingStarfield && !this.systemReduced) {
-            this.paused = window.TitipKodingStarfield.toggle();
-        }
-    },
-    get pressedAttr() {
-        return this.paused ? 'true' : 'false';
-    },
-    get labelText() {
-        if (this.systemReduced) return 'Bintang statis (hemat gerak)';
-        return this.paused ? 'Putar animasi bintang' : 'Jeda animasi bintang';
-    },
 }));
 
 window.Alpine = Alpine;

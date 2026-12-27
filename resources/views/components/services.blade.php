@@ -57,11 +57,12 @@
 
                             <span
                                 aria-hidden="true"
-                                class="mt-1 inline-flex min-h-[44px] min-w-[56px] shrink-0 items-center justify-center rounded-lg border border-line-control/70 bg-surface px-3 text-base font-bold text-koding-soft transition-colors group-hover:border-cyan sm:mt-0"
+                                class="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-mist transition-colors group-hover:text-cyan sm:mt-0"
                             >
-                                <span class="service-bracket-left">&lt;</span>
-                                <span class="mx-1.5 text-sm text-cyan" x-text="statusSymbol">+</span>
-                                <span class="service-bracket-right">&gt;</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="service-plus-icon">
+                                    <path d="M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                                    <path d="M12 4V20" stroke="currentColor" stroke-width="2" stroke-linecap="square" class="service-plus-vertical"/>
+                                </svg>
                             </span>
                         </button>
 

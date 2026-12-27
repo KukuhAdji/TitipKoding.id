@@ -154,25 +154,23 @@
     border-color: var(--color-line-control);
 }
 
-/* Service row code-bracket expansion motif */
-.service-bracket-left,
-.service-bracket-right {
-    display: inline-block;
+/* Service row plus-to-minus indicator transition */
+.service-plus-icon {
     transition: transform 280ms var(--ease-orbit), color 280ms var(--ease-orbit);
 }
 
-.service-row:hover .service-bracket-left,
-.service-row:focus-within .service-bracket-left,
-.service-row[data-open='true'] .service-bracket-left {
-    transform: translateX(-5px);
+.service-plus-vertical {
+    transform-origin: center;
+    transition: transform 280ms var(--ease-orbit), opacity 220ms var(--ease-orbit);
+}
+
+.service-row[data-open='true'] .service-plus-icon {
     color: var(--color-cyan);
 }
 
-.service-row:hover .service-bracket-right,
-.service-row:focus-within .service-bracket-right,
-.service-row[data-open='true'] .service-bracket-right {
-    transform: translateX(5px);
-    color: var(--color-cyan);
+.service-row[data-open='true'] .service-plus-vertical {
+    transform: rotate(90deg) scaleY(0);
+    opacity: 0;
 }
 
 /* Portfolio showcase browser frame with reserved aspect ratio to prevent layout shift */
@@ -243,8 +241,8 @@
         display: none;
     }
 
-    .service-bracket-left,
-    .service-bracket-right,
+    .service-plus-icon,
+    .service-plus-vertical,
     .team-card-tilt,
     .nav-caret-indicator {
         transition: none !important;
