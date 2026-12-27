@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TitipKoding.id - Poster Instagram Story (1080x1920)</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('./assets/fonts/PlusJakartaSans.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-deep: #040814;
+      --bg-band: rgba(11, 21, 43, 0.90);
+      --brand-cobalt: #245FE6;
+      --brand-cyan: #0AB2D1;
+      --accent-cyan-text: #2AD1EE;
+      --cobalt-soft: #7CA8FF;
+      --ink-primary: #F4F7FC;
+      --ink-secondary: #B2C3E0;
+      --ink-quiet: #8CA3C9;
+      --hairline: rgba(152, 188, 245, 0.16);
+      --band-border: rgba(124, 168, 255, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    /* Respect Instagram Story safe zones: top 250px (profile header) and bottom 250px (reply bar) */
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      padding: 262px 86px 268px;
+    }
+
+    #starfield {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Centered cosmic hero framed inside the sweeping Astra star canopy */
+    .story-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 248px;
+      height: 176px;
+      object-fit: contain;
+    }
+
+    .hero-title {
+      margin-top: 52px;
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.036em;
+      color: var(--ink-primary);
+    }
+
+    .hero-rule {
+      width: 68px;
+      height: 4px;
+      margin-top: 30px;
+      border-radius: 2px;
+      background: var(--brand-cyan);
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      max-width: 680px;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    /* Editorial hairline-ruled service list */
+    .services-section {
+      margin-top: 56px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-quiet);
+      margin-bottom: 18px;
+    }
+
+    .service-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      align-items: baseline;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .service-num {
+      font-size: 23px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--cobalt-soft);
+    }
+
+    .service-name {
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .service-desc {
+      margin-top: 7px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+    }
+
+    /* Grounded pricing & CTA footer block */
+    .story-footer {
+      margin-top: 48px;
+    }
+
+    .anchor-band {
+      padding: 38px 44px;
+      background: var(--bg-band);
+      border: 1px solid var(--band-border);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(196, 224, 255, 0.14);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .price-label {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .price-value {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.032em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-cyan-text);
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 24px;
+    }
+
+    .cta-label {
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink-quiet);
+    }
+
+    .cta-handle {
+      margin-top: 6px;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .cta-web {
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--cobalt-soft);
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <div class="content">
+      <header class="story-header">
+        <img
+          class="brand-logo"
+          src="./assets/logo-dark-bg.png"
+          alt="Logo TitipKoding.id"
+          width="248"
+          height="176"
+          fetchpriority="high"
+        />
+        <h1 class="hero-title">Titip Kodingnya,<br />Beres Tugasnya!</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-sub">
+          Software house untuk tugas kuliah, project skripsi, dan website usaha.
+        </p>
+      </header>
+
+      <section class="services-section" aria-labelledby="layanan-story-title">
+        <h2 id="layanan-story-title" class="section-heading">Fokus layanan</h2>
+        <ol class="service-list">
+          <li class="service-item">
+            <span class="service-num">01</span>
+            <div>
+              <p class="service-name">Tugas Koding Mahasiswa</p>
+              <p class="service-desc">Pengerjaan tugas pemrograman untuk kebutuhan perkuliahan.</p>
+            </div>
+          </li>
+          <li class="service-item">
+            <span class="service-num">02</span>
+            <div>
+              <p class="service-name">Project Website &amp; Aplikasi Mobile</p>
+              <p class="service-desc">Untuk kebutuhan tugas UTS, UAS, hingga produk akhir skripsi.</p>
+            </div>
+          </li>
+          <li class="service-item">
+            <span class="service-num">03</span>
+            <div>
+              <p class="service-name">Website Usaha &amp; Bisnis</p>
+              <p class="service-desc">Pembuatan website untuk kebutuhan usaha ataupun bisnis.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <footer class="story-footer">
+        <div class="anchor-band">
+          <div class="price-row">
+            <p class="price-label">Harga mulai dari</p>
+            <p class="price-value">Rp25.000</p>
+          </div>
+          <div class="cta-row">
+            <div>
+              <p class="cta-label">Konsultasi &amp; pemesanan</p>
+              <p class="cta-handle">DM Instagram @titipkoding.id</p>
+            </div>
+            <p class="cta-web">titipkoding.id</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="./assets/astra-stars.js"></script>
+  <script>
+    window.renderAstraStarfield(document.getElementById('starfield'), {
+      width: 1080,
+      height: 1920,
+      seed: 61097,
+      bgStars: 640,
+      arcStars: 620,
+      arc: {
+        // Dramatic sweeping Astra canopy arching cleanly above the logo
+        p0: [-60, 405],
+        p1: [270, 88],
+        p2: [810, 88],
+        p3: [1140, 415],
+        bandSpread: 116,
+        glowRadius: 325,
+        glowIntensity: 1.02
+      },
+      secondaryGlow: {
+        x: 540,
+        y: 1845,
+        r: 480,
+        alpha: 0.16
+      },
+      // Clean feathered quiet zone covering headline, subtitle, and services
+      quietZone: {
+        x0: 70,
+        y0: 540,
+        x1: 1010,
+        y1: 1620,
+        feather: 85,
+        factor: 0.10
+      },
+      heroStars: [
+        { x: 178, y: 244, r: 2.0, ray: 24, rgb: '175, 214, 255', alpha: 0.92 },
+        { x: 376, y: 150, r: 2.5, ray: 32, rgb: '104, 218, 245', alpha: 0.98 },
+        { x: 560, y: 118, r: 1.7, ray: 18, rgb: '215, 234, 255', alpha: 0.90 },
+        { x: 744, y: 162, r: 2.3, ray: 28, rgb: '132, 198, 255', alpha: 0.95 },
+        { x: 918, y: 266, r: 1.9, ray: 22, rgb: '118, 224, 248', alpha: 0.90 },
+        { x: 244, y: 1780, r: 1.6, ray: 16, rgb: '165, 206, 255', alpha: 0.84 },
+        { x: 846, y: 1752, r: 1.8, ray: 20, rgb: '118, 224, 248', alpha: 0.88 }
+      ]
+    });
+  </script>
+</body>
+</html>

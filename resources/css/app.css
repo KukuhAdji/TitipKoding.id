@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/fonts/PlusJakartaSans.ttf') format('truetype');
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --color-cosmos: #050914;
+    --color-koding: #245FE6;
+    --color-koding-hover: #1D51CA;
+    --color-cyan: #0AB1D1;
+    --color-koding-soft: #83B2FF;
+    --color-star: #F5F8FF;
+    --color-mist: #A9B7D0;
+    --color-surface: #0B1428;
+    --color-surface-elevated: #0F1B35;
+    --color-line: #22304F;
+    --color-line-control: #5B77AD;
+
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --ease-orbit: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+    }
+
+    body {
+        @apply bg-cosmos text-star font-sans antialiased;
+        overflow-x: clip;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-cyan);
+        outline-offset: 3px;
+    }
+
+    /* Native pointer affordance across all enabled interactive controls */
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    label:has(> input[type='checkbox'], > input[type='radio']),
+    [role='button'],
+    [role='link'],
+    [role='tab'],
+    [role='menuitem'],
+    [role='option'],
+    [role='switch'],
+    input[type='checkbox'],
+    input[type='radio'],
+    input[type='file'],
+    input[type='submit'],
+    input[type='button'],
+    input[type='reset'],
+    input[type='range'],
+    input[type='color'] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--color-cyan);
+    color: var(--color-cosmos);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: top 160ms var(--ease-orbit);
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* Static diagonal upper-right nebula matching the TitipKoding.id Instagram poster */
+.cosmos-nebula {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(62% 52% at 86% 12%, rgba(36, 95, 230, 0.25) 0%, rgba(36, 95, 230, 0.08) 44%, transparent 74%),
+        radial-gradient(46% 38% at 76% 24%, rgba(10, 177, 209, 0.18) 0%, rgba(10, 177, 209, 0.04) 48%, transparent 76%),
+        radial-gradient(42% 36% at 14% 92%, rgba(36, 95, 230, 0.10) 0%, transparent 70%);
+}
+
+/* Glassmorphism restricted strictly to 2 focal surfaces: sticky navbar & main contact panel */
+.glass-navbar {
+    background-color: rgba(5, 9, 20, 0.80);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-contact-panel {
+    background-color: rgba(11, 20, 40, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle pointer-following surface illumination for Advantage cards */
+.advantage-card {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    transition: border-color 260ms var(--ease-orbit);
+}
+
+.advantage-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(10, 177, 209, 0.12),
+        rgba(36, 95, 230, 0.06) 45%,
+        transparent 72%
+    );
+    transition: opacity 260ms var(--ease-orbit);
+}
+
+.advantage-card:hover::before,
+.advantage-card:focus-within::before {
+    opacity: 1;
+}
+
+.advantage-card:hover,
+.advantage-card:focus-within {
+    border-color: var(--color-line-control);
+}
+
+/* Service row code-bracket expansion motif */
+.service-bracket-left,
+.service-bracket-right {
+    display: inline-block;
+    transition: transform 280ms var(--ease-orbit), color 280ms var(--ease-orbit);
+}
+
+.service-row:hover .service-bracket-left,
+.service-row:focus-within .service-bracket-left,
+.service-row[data-open='true'] .service-bracket-left {
+    transform: translateX(-5px);
+    color: var(--color-cyan);
+}
+
+.service-row:hover .service-bracket-right,
+.service-row:focus-within .service-bracket-right,
+.service-row[data-open='true'] .service-bracket-right {
+    transform: translateX(5px);
+    color: var(--color-cyan);
+}
+
+/* Portfolio showcase browser frame with reserved aspect ratio to prevent layout shift */
+.portfolio-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+}
+
+.portfolio-viewport {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background-color: #081022;
+}
+
+.portfolio-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    will-change: transform;
+}
+
+/* Team card 3D hover tilt surface (transform driven by GSAP to avoid transition fights) */
+.team-card-tilt {
+    transform-style: preserve-3d;
+    transition: border-color 260ms var(--ease-orbit);
+}
+
+/* Navbar active caret glide */
+.nav-caret-indicator {
+    transition: transform 320ms var(--ease-orbit), opacity 220ms var(--ease-orbit);
+}
+
+/* Word-mask helpers used by GSAP kinetic typography reveals */
+.reveal-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+}
+
+.reveal-word-inner {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* Alpine cloak safety */
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .portfolio-viewport {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .advantage-card::before {
+        display: none;
+    }
+
+    .service-bracket-left,
+    .service-bracket-right,
+    .team-card-tilt,
+    .nav-caret-indicator {
+        transition: none !important;
+    }
+}
