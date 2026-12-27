@@ -41,10 +41,15 @@
                         class="team-card-tilt flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7 hover:border-line-control"
                     >
                         @if (! empty($member['photo_path']))
+                            @php
+                                $photoRel = ltrim((string) $member['photo_path'], '/');
+                                $photoFull = public_path($photoRel);
+                                $photoVer = is_file($photoFull) ? '?v='.filemtime($photoFull) : '';
+                            @endphp
                             <div class="overflow-hidden rounded-xl border border-line bg-cosmos">
                                 <img
                                     data-team-photo
-                                    src="{{ asset(ltrim((string) $member['photo_path'], '/')) }}"
+                                    src="{{ asset($photoRel).$photoVer }}"
                                     alt="Foto profil {{ $member['name'] }}, developer TitipKoding.id"
                                     width="800"
                                     height="800"
